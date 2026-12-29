@@ -1,26 +1,24 @@
-/* ========================================
-   accordion button 
-======================================== */
-const acc = document.querySelectorAll(".accord-btn");
+/* FAQ question behavior */
+const acc = document.querySelectorAll(".p-faq__item");
 
 acc.forEach((item) => {
 
-    const button = item.querySelector(".accordion");
+    const button = item.querySelector(".p-faq__question");
 
     button.addEventListener("click", function() {
 
-        // Get the panel immediately after accord-btn
-        const panel = item.nextElementSibling;
+        // Get the answer immediately after the question.
+        const answerPanel = item.nextElementSibling;
 
-        // Check whether the selected panel is already open
+        // Check whether the selected answer is already open.
         const isExpanded = this.getAttribute("aria-expanded") === "true";
 
         // Close all panels and reset their buttons
         acc.forEach((otherItem) => {
 
-            const otherButton = otherItem.querySelector(".accordion");
+            const otherButton = otherItem.querySelector(".p-faq__question");
 
-            otherButton.classList.remove("active");
+            otherButton.classList.remove("is-active");
 
             otherButton.setAttribute("aria-expanded", "false");
 
@@ -28,14 +26,14 @@ acc.forEach((item) => {
 
         });
 
-        // Open the selected panel if it was previously closed
+        // Open the selected answer if it was previously closed.
         if (!isExpanded) {
 
-            this.classList.add("active");
+            this.classList.add("is-active");
 
             this.setAttribute("aria-expanded", "true");
 
-            panel.style.display = "block";
+            answerPanel.style.display = "block";
 
         }
 
@@ -47,11 +45,11 @@ acc.forEach((item) => {
  /* ========================================
 skick bar
 ======================================== */
-const $approachSlider = $(".slick-bar-container");
+const $approachSlider = $(".p-approach__slides");
 
 if ($approachSlider.length && typeof $.fn.slick === "function" && !$approachSlider.hasClass("slick-initialized")) {
     // Slick needs more slides than slidesToShow to center a looping slider.
-    const $slides = $approachSlider.children(".slick-bar");
+    const $slides = $approachSlider.children(".p-approach__slide");
     $approachSlider.append($slides.clone());
 
     function updateApproachSlideRoles(event, slick, currentSlide) {
@@ -59,8 +57,8 @@ if ($approachSlider.length && typeof $.fn.slick === "function" && !$approachSlid
         const slideCount = slick.slideCount;
         const stepCount = $slides.length;
         const currentStep = (currentIndex % stepCount) + 1;
-        const $dots = $approachSlider.closest(".our-approach-container")
-            .find(".approach-slider-dots button");
+        const $dots = $approachSlider.closest(".p-approach__container")
+            .find(".p-approach__dots button");
 
         slick.$slideTrack.children(".slick-slide").each(function () {
             const $slide = $(this);
@@ -78,7 +76,7 @@ if ($approachSlider.length && typeof $.fn.slick === "function" && !$approachSlid
             }
         });
 
-        $approachSlider.closest(".our-approach-container").find(".oa-r-date")
+        $approachSlider.closest(".p-approach__container").find(".p-approach__counter")
             .text(String(currentStep).padStart(2, "0") + " / " + String(stepCount).padStart(2, "0"));
         $dots
             .removeClass("is-active")
@@ -93,7 +91,7 @@ if ($approachSlider.length && typeof $.fn.slick === "function" && !$approachSlid
         const cardWidth = Math.min(650, sliderWidth * 0.68);
         const cardHeight = 217;
         const sideCardWidth = cardWidth * 413 / 650;
-        const frame = $approachSlider.closest(".approach-slider-frame")[0];
+        const frame = $approachSlider.closest(".p-approach__frame")[0];
         const centerPadding = window.innerWidth >= 769
             ? Math.max(0, (sliderWidth - cardWidth - 40) / 2)
             : 0;
@@ -107,8 +105,8 @@ if ($approachSlider.length && typeof $.fn.slick === "function" && !$approachSlid
 
     const initialCenterPadding = updateApproachSliderSizing();
 
-    $approachSlider.closest(".our-approach-container")
-        .find(".approach-slider-dots button")
+    $approachSlider.closest(".p-approach__container")
+        .find(".p-approach__dots button")
         .on("click", function () {
             $approachSlider.slick("slickGoTo", Number($(this).attr("data-slide")));
         });
@@ -123,8 +121,8 @@ if ($approachSlider.length && typeof $.fn.slick === "function" && !$approachSlid
             slidesToScroll: 1,
             prevArrow: '<button type="button" class="slick-prev" aria-label="Previous slide"><img src="./assets/images/left_arrow_icon.png" alt=""></button>',
             nextArrow: '<button type="button" class="slick-next" aria-label="Next slide"><img src="./assets/images/right_arrow_icon.png" alt=""></button>',
-            appendArrows: $approachSlider.closest(".our-approach-container")
-                .find(".approach-slider-arrows"),
+            appendArrows: $approachSlider.closest(".p-approach__container")
+                .find(".p-approach__arrows"),
             responsive: [
                 {
                     breakpoint: 769,

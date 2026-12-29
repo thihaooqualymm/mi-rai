@@ -223,13 +223,13 @@ a:hover img {
        -moz-box-sizing: border-box;
             box-sizing: border-box;
 }
-.clear {
+.u-clear {
     clear: both !important;
 }
-.cFix {
+.u-clearfix {
     zoom: 1;
 }
-.cFix:after {
+.u-clearfix:after {
     display: block;
     visibility: hidden;
     height: 0;
