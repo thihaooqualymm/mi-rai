@@ -1,4 +1,6 @@
-// accordion button
+/* ========================================
+   accordion button 
+======================================== */
 const acc = document.querySelectorAll(".accord-btn");
 
 acc.forEach((item) => {
@@ -42,18 +44,9 @@ acc.forEach((item) => {
 });
 
 
-// hamburger menu checkbox
-const menuCheckbox = document.getElementById("menuCheckbox");
-
-document.querySelectorAll(".menu-links a").forEach((link) => {
-    link.addEventListener("click", () => {
-        menuCheckbox.checked = false;
-    });
-});
-
-
-// slick bar
-
+ /* ========================================
+skick bar
+======================================== */
 const $approachSlider = $(".slick-bar-container");
 
 if ($approachSlider.length && typeof $.fn.slick === "function" && !$approachSlider.hasClass("slick-initialized")) {
@@ -95,6 +88,25 @@ if ($approachSlider.length && typeof $.fn.slick === "function" && !$approachSlid
             .attr("aria-pressed", "true");
     }
 
+    function updateApproachSliderSizing() {
+        const sliderWidth = $approachSlider.width();
+        const cardWidth = Math.min(650, sliderWidth * 0.68);
+        const cardHeight = 217;
+        const sideCardWidth = cardWidth * 413 / 650;
+        const frame = $approachSlider.closest(".approach-slider-frame")[0];
+        const centerPadding = window.innerWidth >= 769
+            ? Math.max(0, (sliderWidth - cardWidth - 40) / 2)
+            : 0;
+
+        frame.style.setProperty("--approach-card-width", cardWidth + "px");
+        frame.style.setProperty("--approach-card-height", cardHeight + "px");
+        frame.style.setProperty("--approach-side-card-width", sideCardWidth + "px");
+
+        return centerPadding + "px";
+    }
+
+    const initialCenterPadding = updateApproachSliderSizing();
+
     $approachSlider.closest(".our-approach-container")
         .find(".approach-slider-dots button")
         .on("click", function () {
@@ -106,8 +118,8 @@ if ($approachSlider.length && typeof $.fn.slick === "function" && !$approachSlid
         .on("afterChange", updateApproachSlideRoles)
         .slick({
             centerMode: true,
-            centerPadding: "0px",
-            slidesToShow: 3,
+            centerPadding: initialCenterPadding,
+            slidesToShow: 1,
             slidesToScroll: 1,
             prevArrow: '<button type="button" class="slick-prev" aria-label="Previous slide"><img src="./assets/images/left_arrow_icon.png" alt=""></button>',
             nextArrow: '<button type="button" class="slick-next" aria-label="Next slide"><img src="./assets/images/right_arrow_icon.png" alt=""></button>',
@@ -117,9 +129,20 @@ if ($approachSlider.length && typeof $.fn.slick === "function" && !$approachSlid
                 {
                     breakpoint: 769,
                     settings: {
+                        centerPadding: "0px",
                         slidesToShow: 1
                     }
                 }
             ]
         });
+
+    let approachResizeTimer;
+    $(window).on("resize.approachSlider", function () {
+        window.clearTimeout(approachResizeTimer);
+        approachResizeTimer = window.setTimeout(function () {
+            const centerPadding = updateApproachSliderSizing();
+            $approachSlider.slick("slickSetOption", "centerPadding", centerPadding, false);
+            $approachSlider.slick("setPosition");
+        }, 60);
+    });
 }
