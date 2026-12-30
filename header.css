@@ -1,0 +1,130 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+}
+
+.l-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #1e293b;
+  color: #ffffff;
+  position: relative;
+}
+
+.l-header__logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+/* Desktop Navigation */
+.l-header__nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.l-header__nav-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color 0.2s ease;
+}
+
+.l-header__nav-link:hover {
+  color: #38bdf8;
+}
+
+/* Hide checkbox and hamburger icon on desktop */
+.l-header__menu-toggle,
+.l-header__hamburger {
+  display: none;
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+  .l-header__hamburger {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 20px;
+    cursor: pointer;
+    z-index: 10;
+  }
+
+  .l-header__hamburger span {
+    display: block;
+    height: 3px;
+    width: 100%;
+    background-color: #ffffff;
+    border-radius: 3px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  /* Dropdown Menu (closed: clipped to 0 height from top) */
+  .l-header__nav {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 100%);
+    height: calc(100dvh - 100%);
+    background-color: #1e293b;
+    border-top: 1px solid #334155;
+    z-index: 9;
+    overflow-y: auto;
+
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+    pointer-events: none;
+    transition: clip-path 0.35s ease, visibility 0.35s ease;
+  }
+
+  .l-header__nav-link {
+    font-size: 1.5rem;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.25s ease, transform 0.25s ease, color 0.2s ease;
+  }
+
+  /* Open state when checkbox is checked */
+  .l-header__menu-toggle:checked ~ .l-header__nav {
+    clip-path: inset(0 0 0 0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .l-header__menu-toggle:checked ~ .l-header__nav .l-header__nav-link {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .l-header__menu-toggle:checked ~ .l-header__nav .l-header__nav-link:nth-child(1) { transition-delay: 0.1s; }
+  .l-header__menu-toggle:checked ~ .l-header__nav .l-header__nav-link:nth-child(2) { transition-delay: 0.15s; }
+  .l-header__menu-toggle:checked ~ .l-header__nav .l-header__nav-link:nth-child(3) { transition-delay: 0.2s; }
+  .l-header__menu-toggle:checked ~ .l-header__nav .l-header__nav-link:nth-child(4) { transition-delay: 0.25s; }
+
+  /* Animate Hamburger into an "X" */
+  .l-header__menu-toggle:checked + .l-header__hamburger span:nth-child(1) {
+    transform: translateY(8.5px) rotate(45deg);
+  }
+
+  .l-header__menu-toggle:checked + .l-header__hamburger span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .l-header__menu-toggle:checked + .l-header__hamburger span:nth-child(3) {
+    transform: translateY(-8.5px) rotate(-45deg);
+  }
+}
