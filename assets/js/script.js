@@ -43,7 +43,7 @@ acc.forEach((item) => {
 
 
  /* ========================================
-skick bar
+slick bar
 ======================================== */
 const $approachSlider = $(".p-approach__slides");
 
